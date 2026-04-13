@@ -41,7 +41,6 @@ Ce projet est un petit jeu de devinette codé en JavaScript, jouable directement
 Tu peux modifier le code JavaScript dans la balise `<script>` du fichier HTML pour changer les règles, le nombre d’essais, ou l’apparence des messages.
 
 ## Auteur
-- Généré avec l’aide de GitHub Copilot (GPT-4.1)
-
+ Stéphane Guillamo.
 ---
 Amuse-toi bien !
