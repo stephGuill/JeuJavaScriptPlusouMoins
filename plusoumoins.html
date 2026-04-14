@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Jeu Plus ou Moins</title>
+</head>
+<body>
+  <script>
+    // Fonction principale du jeu
+    function jouerPlusOuMoins() {
+      // Bonus 2 : Demander une fourchette personnalisée
+      let min, max;
+      while (true) {
+        min = prompt("Choisis la borne minimale (nombre entier) :");
+        max = prompt("Choisis la borne maximale (nombre entier) :");
+        // Vérification que les entrées sont valides
+        if (
+          isNaN(min) || isNaN(max) ||
+          min === null || max === null ||
+          min.trim() === "" || max.trim() === "" ||
+          Number(min) >= Number(max)
+        ) {
+          alert("Fourchette invalide ! Essaie encore.");
+        } else {
+          min = Number(min);
+          max = Number(max);
+          break;
+        }
+      }
+
+      // Générer le nombre mystère
+      const nombreMystere = Math.floor(Math.random() * (max - min + 1)) + min;
+
+      // Bonus 4 : Mode difficile (10 essais max)
+      const essaisMax = 10;
+      let essais = 0;
+      let trouve = false;
+
+      // Boucle principale du jeu
+      while (essais < essaisMax) {
+        let proposition = prompt(
+          `Devine le nombre mystère entre ${min} et ${max} :\n(Tentative ${essais + 1} sur ${essaisMax})`
+        );
+
+        // Bonus 3 : Gérer les cas invalides
+        if (proposition === null) {
+          alert("Abandon de la partie.");
+          return;
+        }
+        if (isNaN(proposition) || proposition.trim() === "") {
+          alert("Ce n'est pas un nombre valide ! Essaie encore.");
+          continue;
+        }
+
+        proposition = Number(proposition);
+        essais++;
+
+        if (proposition < nombreMystere) {
+          alert("C'est plus !");
+        } else if (proposition > nombreMystere) {
+          alert("C'est moins !");
+        } else {
+          alert(`Bravo ! Tu as trouvé en ${essais} tentative(s).`);
+          trouve = true;
+          break;
+        }
+      }
+
+      if (!trouve) {
+        alert(`Dommage ! Le nombre mystère était ${nombreMystere}.`);
+      }
+
+      // Bonus 1 : Proposer de rejouer
+      let rejouer = prompt("Souhaites-tu rejouer ? (oui/non)");
+      if (rejouer && rejouer.toLowerCase().startsWith("o")) {
+        jouerPlusOuMoins();
+      } else {
+        alert("Merci d'avoir joué !");
+      }
+    }
+
+    // Lancer le jeu
+    jouerPlusOuMoins();
+  </script>
+</body>
+</html>
